@@ -1,0 +1,29 @@
+# AWS IoT certificates, private keys, and local credentials (NEVER commit)
+*.pem
+*.crt
+*.key
+*.pfx
+*.p12
+certs/
+credentials/
+.env
+.env.*
+!.env.example
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local scratch simulator logs (copy verified real-run logs into evidence/week-N/)
+simulator/logs/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
