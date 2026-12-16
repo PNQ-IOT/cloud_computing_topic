@@ -51,4 +51,4 @@ Sang sẽ gửi cấu trúc này bằng MQTT tới topic trên. `device_id` và 
 2. Khi quyền và thời gian cho phép, nhóm mới triển khai Lambda đọc SQS, DynamoDB lưu kết quả và CloudWatch quan sát. Phương án chạy simulator trên EC2 hay ECS, khóa DynamoDB và cấu hình Lambda chưa được chốt.
 3. Chỉ tăng tải theo [kế hoạch thử nghiệm](test-plan.md) sau khi kiểm chứng luồng phù hợp. Chưa chạy 1.000 thiết bị và chưa có số liệu hiệu năng.
 
-Chi tiết công việc và ảnh minh chứng của Quốc nằm trong [báo cáo tuần 2](../reports/week-2-quoc.md).
+
