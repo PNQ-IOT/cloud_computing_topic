@@ -33,5 +33,3 @@ Quốc kiểm tra quyền và hạn mức của Learner Lab, chọn topic `iot/l
 - Lỗi `iam:AttachRolePolicy` xuất hiện khi tạo Rule, dù phép thử một tin sau đó đã đến SQS. Không suy ra mọi tin về sau đều thành công.
 - Chưa xác nhận tầng SQS → Lambda → DynamoDB, chưa thử tải 1.000 thiết bị và chưa có số liệu hiệu năng.
 - Sang cần lưu mã, log gửi MQTT và ảnh đối chiếu tin của simulator riêng theo [issue tuần 2](https://github.com/PNQ-IOT/cloud_computing_topic/issues/1).
-
-Xem thêm [báo cáo phần Quốc](../../../reports/week-2-quoc.md) và [kiến trúc hệ thống](../../../docs/architecture.md).
