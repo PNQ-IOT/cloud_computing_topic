@@ -66,7 +66,7 @@
 | Thành viên | MSSV | Ngày thực hiện | Số giờ thực tế | Hạng mục chính | Thư mục minh chứng |
 | --- | --- | --- | :---: | --- | --- |
 | Phạm Như Quốc | `24139041` | 24–25/12/2026 | **9 giờ** | Gộp tài khoản `7701-5311-7227`, tạo DynamoDB & Lambda, test E2E/trùng lặp, chụp CloudWatch 5 mức, xuất `ddb_export.json` | `evidence/week-3/Quoc-24139041/` |
-| Nguyễn Hoài Sang | `24139043` | 21 & 24–25/12/2026 | **9 giờ** | Viết simulator đa thiết bị & analyzer, chạy 5 mức tải `10 → 1.000`, phân tích `ddb_export.json`, vẽ biểu đồ, viết `week3.md` | `evidence/week-3/sang/`, `analysis/week-3-output/` |
+| Nguyễn Hoài Sang | `24139043` | 24–25/12/2026 | **9 giờ** | Viết simulator đa thiết bị & analyzer, chạy 5 mức tải `10 → 1.000`, phân tích `ddb_export.json`, vẽ biểu đồ, viết `week3.md` | `evidence/week-3/sang/`, `analysis/week-3-output/` |
 | **Tổng cộng** | | | **18 giờ** | Đạt yêu cầu tối thiểu 8 giờ/thành viên/tuần | |
 
 ---
@@ -79,7 +79,7 @@
 - **Nguyễn Hoài Sang (`24139043`):**
   - [`1a1eb0b`](https://github.com/PNQ-IOT/cloud_computing_topic/commit/1a1eb0bd5982df615ef4650887bed9e1628c8f4c) — `Add Week 3 multi-device simulator, analyzer, and align to unified account 7701-5311-7227 (Sang)`
   - [`45a3bcc`](https://github.com/PNQ-IOT/cloud_computing_topic/commit/45a3bccf9baee6c16f54246127198bf5156313bd) — `Add Week 3 real load test logs (10 to 1000 devices), summary table, and chart (Sang)`
-  - *Commit chốt báo cáo tuần 3 (`week3.md`, `e2e_summary_table.*`, `e2e_performance_charts.png`).*
+  - [`e6efe29`](https://github.com/PNQ-IOT/cloud_computing_topic/commit/e6efe29576936cc341054c29c9a6f7cc4fe846fc) — `Add Week 3 final report, E2E analysis outputs, and fix test isolation (Sang)`
 
 > Toàn bộ lịch sử commit: https://github.com/PNQ-IOT/cloud_computing_topic/commits/main
 
