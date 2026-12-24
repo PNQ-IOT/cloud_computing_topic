@@ -132,3 +132,63 @@ Mỗi lượt chạy sinh ra 2 file trong `--log-dir` (mặc định `simulator/
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## 8. Bộ mô phỏng đa thiết bị & Tổng hợp dữ liệu (Tuần 3)
+
+File `simulator/multi_device_simulator.py` mở rộng cho ma trận thử tải tuần 3 (`10 → 100 → 250 → 500 → 1.000` thiết bị) theo `docs/test-plan.md`, phân biệt rõ **số định danh thiết bị** (`--devices`) và **số kết nối MQTT đồng thời thực tế** (`--connections`), kèm giới hạn an toàn `--max-messages` và `--max-duration`.
+
+### Tài khoản AWS thống nhất của cả nhóm (Tuần 3)
+
+Toàn bộ hạ tầng AWS tuần 3 (`IoT Core → IoT Rule → SQS → Lambda → DynamoDB → CloudWatch`) chạy **thống nhất trên một tài khoản AWS Academy Learner Lab duy nhất của Phạm Như Quốc** (xem chi tiết tại [docs/architecture/week-3.md](../docs/architecture/week-3.md)):
+
+- **AWS Account ID thống nhất:** `7701-5311-7227` (vùng `us-east-1`)
+- **IoT Core ATS Endpoint:** `a3vylpa3e0mwpe-ats.iot.us-east-1.amazonaws.com`
+- **MQTT Topic:** `iot/loadtest/telemetry`
+- **Xác thực:** X.509 mTLS (cổng `8883`), IoT Policy `iot-loadtest-device-policy` cho phép `client/device-*` và `topic/iot/loadtest/telemetry` *(dùng chứng chỉ X.509 do Quốc cấp riêng trong thư mục `certs/`, không đưa lên Git)*
+- **Bảng DynamoDB đích:** `iot-loadtest-telemetry` (`device_id`, `sequence_number`, `sent_at_utc`, `stored_at_utc`, `end_to_end_latency_ms`)
+
+### Kiểm tra cục bộ (`--dry-run`)
+
+```powershell
+python simulator/multi_device_simulator.py `
+  --dry-run `
+  --devices 10 `
+  --messages-per-device 2 `
+  --interval 0 `
+  --ramp-up 0 `
+  --topic iot/loadtest/telemetry
+```
+
+### Chạy thử tải tăng dần lên tài khoản thống nhất `7701-5311-7227`
+
+Chỉ chạy sau khi đã xác nhận **1 tin end-to-end** đi hết `IoT Core → Rule → SQS → Lambda → DynamoDB` trên tài khoản `7701-5311-7227` (đã xác nhận ngày `24/12/2026` trong `evidence/week-3/Quoc-24139041/`):
+
+```powershell
+# Mức smoke (10 thiết bị, 1 tin/10s trong 2 phút = 120 tin)
+python simulator/multi_device_simulator.py `
+  --account-id 7701-5311-7227 `
+  --endpoint a3vylpa3e0mwpe-ats.iot.us-east-1.amazonaws.com `
+  --devices 10 `
+  --messages-per-device 12 `
+  --interval 10 `
+  --ramp-up 2 `
+  --max-messages 150 `
+  --max-duration 150 `
+  --topic iot/loadtest/telemetry `
+  --log-dir evidence/week-3/sang/logs
+
+# Các mức tiếp theo: thay --devices thành 100, 250, 500, 1000
+# (có thể đặt --connections nhỏ hơn nếu máy/lab chạm giới hạn socket, hệ thống tự ghi rõ cả 2 số trong summary.json)
+```
+
+### Tổng hợp bảng kết quả & vẽ biểu đồ
+
+```powershell
+python analysis/analyze_results.py `
+  --input-dir evidence/week-3/sang/logs `
+  --out-dir analysis/week-3-output
+```
+
+*(Tùy chọn: truyền thêm `--dynamodb-export <file.json|file.jsonl>` — hỗ trợ cả JSON phẳng lẫn output gốc từ `aws dynamodb scan --table-name iot-loadtest-telemetry` — để tính tỷ lệ bản ghi duy nhất, số tin trùng và độ trễ đầu cuối median / p95).*
