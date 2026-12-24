@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 
@@ -106,18 +108,24 @@ class SimulatorUnitTests(unittest.TestCase):
             self.assertEqual(summary["sequence_range"], [10, 12])
 
     def test_validate_config_rejects_missing_mtls_credentials(self) -> None:
-        cfg = sim.parse_args(
-            [
-                "--env-file",
-                "nonexistent.env",
-                "--auth",
-                "mtls",
-                "--endpoint",
-                "example-ats.iot.us-east-1.amazonaws.com",
-            ]
-        )
-        errors = sim.validate_config(cfg)
-        self.assertTrue(any("mtls" in err for err in errors))
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in ("IOT_CA_CERT", "IOT_CERT_FILE", "IOT_KEY_FILE")
+        }
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            cfg = sim.parse_args(
+                [
+                    "--env-file",
+                    "nonexistent.env",
+                    "--auth",
+                    "mtls",
+                    "--endpoint",
+                    "example-ats.iot.us-east-1.amazonaws.com",
+                ]
+            )
+            errors = sim.validate_config(cfg)
+            self.assertTrue(any("mtls" in err for err in errors))
 
 
 if __name__ == "__main__":

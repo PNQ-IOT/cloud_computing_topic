@@ -1,0 +1,6 @@
+run_id,aws_account_id,devices,connected,start_seq,sent_ok,send_errors,ddb_unique_added,delivery_rate_pct,send_throughput_msg_s,write_throughput_msg_s,pub_rtt_median_ms,pub_rtt_p95_ms,e2e_median_ms,e2e_p95_ms,e2e_max_ms,lambda_max_concurrency,lambda_avg_duration_ms,lambda_errors,lambda_throttles
+week3_run1_10dev,7701-5311-7227,10,10,101,120,0,120,100.0,1.03,1.11,266.0,297.0,384.5,3656.7,5957.0,6,1244,0,0
+week3_run2_100dev,7701-5311-7227,100,100,201,1200,0,1200,100.0,7.14,10.74,265.0,281.0,356.0,2410.7,6564.0,7,1219,0,0
+week3_run3_250dev,7701-5311-7227,250,250,301,3000,0,3000,100.0,24.93,24.99,265.0,296.0,343.0,485.0,4304.0,8,1026,0,0
+week3_run4_500dev,7701-5311-7227,500,500,401,6000,0,6000,100.0,49.77,49.95,266.0,297.0,342.0,472.05,3699.0,25,796,0,0
+week3_run5_1000dev,7701-5311-7227,1000,1000,501,12000,0,12000,100.0,99.19,99.39,266.0,297.0,345.0,531.0,3796.0,34,690,0,0
