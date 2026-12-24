@@ -1,0 +1,42 @@
+{
+  "run_id": "week3_run3_250dev",
+  "git_commit": "1a1eb0b",
+  "aws_account_id": "7701-5311-7227",
+  "started_at_utc": "2026-12-24T16:44:08.100Z",
+  "finished_at_utc": "2026-12-24T16:46:21.585Z",
+  "elapsed_sec": 133.484,
+  "send_phase_elapsed_sec": 120.359,
+  "mode": "mtls",
+  "endpoint": "a3vylpa3e0mwpe-ats.iot.us-east-1.amazonaws.com",
+  "region": "us-east-1",
+  "port": 8883,
+  "topic": "iot/loadtest/telemetry",
+  "qos": 1,
+  "messages_per_device": 12,
+  "interval_sec": 10.0,
+  "ramp_up_sec": 10.0,
+  "max_messages": 3100,
+  "max_duration_sec": 180.0,
+  "payload_bytes": 123,
+  "connections": {
+    "target_devices": 250,
+    "target_connections": 250,
+    "connected": 250,
+    "connect_errors": 0
+  },
+  "counts": {
+    "expected": 3000,
+    "attempted": 3000,
+    "sent_ok": 3000,
+    "error": 0,
+    "dry_run": 0
+  },
+  "send_throughput_msg_per_sec": 24.93,
+  "publish_rtt_ms": {
+    "median": 265.0,
+    "p95": 296.0,
+    "max": 828.0
+  },
+  "stop_reason": "completed",
+  "events_log": "evidence\\week-3\\sang\\logs\\week3_run3_250dev_events.jsonl"
+}

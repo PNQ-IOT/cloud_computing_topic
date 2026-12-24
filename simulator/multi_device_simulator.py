@@ -457,7 +457,7 @@ def run_multi_simulation(config: MultiDeviceConfig) -> int:
                 )
 
         if not stop_event.is_set():
-            worker_threads = max(1, min(config.devices, 200))
+            worker_threads = max(1, min(config.devices, 1000))
             try:
                 with ThreadPoolExecutor(max_workers=worker_threads) as pool:
                     futures = [
@@ -471,17 +471,22 @@ def run_multi_simulation(config: MultiDeviceConfig) -> int:
                 stop_event.set()
                 print("\n[STOP] Da dung theo yeu cau nguoi dung (Ctrl+C).")
 
-        # Phase 3: Clean disconnect
-        for client in clients.values():
+        send_elapsed_sec = round(time.monotonic() - send_phase_start, 3)
+
+        # Phase 3: Clean disconnect (in parallel so large runs tear down quickly)
+        def _close_client(c: Any) -> None:
             try:
-                client.loop_stop()
-                client.disconnect()
+                c.loop_stop()
+                c.disconnect()
             except Exception:
                 pass
 
+        if clients:
+            with ThreadPoolExecutor(max_workers=min(50, len(clients))) as close_pool:
+                list(close_pool.map(_close_client, clients.values()))
+
     finished_at_utc = base.utc_now_iso()
     elapsed_sec = round(time.monotonic() - start_mono, 3)
-    send_elapsed_sec = round(time.monotonic() - send_phase_start, 3)
     completed_msgs = counts["dry_run"] if config.dry_run else counts["sent_ok"]
     send_throughput = round(completed_msgs / send_elapsed_sec, 2) if send_elapsed_sec > 0 else 0.0
 
